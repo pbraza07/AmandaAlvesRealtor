@@ -1,0 +1,22 @@
+{
+  "name": "Amanda Alves Realtor",
+  "short_name": "Amanda Alves Realtor",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#18352B",
+  "theme_color": "#18352B",
+  "icons": [
+    {
+      "src": "/home-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/home-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
