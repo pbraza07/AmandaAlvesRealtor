@@ -28,7 +28,7 @@ services:
       - key: SITE_INSTAGRAM_URL
         value: https://www.instagram.com/amandaalves.realestate/
       - key: SITE_BROKERAGE_NAME
-        value: Agile Group Realty – Justin Noe Group
+        value: WRA Business & Real Estate
       - key: SITE_BROKERAGE_CONTACT
         sync: false
       - key: SITE_LICENSE_NUMBER

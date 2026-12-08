@@ -19,7 +19,7 @@ export async function meetingPdf(report:Report,includeTranscript=false){
  const l=copy[language],data=strategicReport(report.notes,report.actionItems,language);
  const doc=await PDFDocument.create();doc.registerFontkit(fontkit);doc.setTitle(report.title);doc.setLanguage(l.locale);doc.setSubject(l.title);doc.setAuthor('Amanda Alves Realtor');
  const root=path.join(process.cwd(),'public');
- const [regular,bold,logo,site]=await Promise.all([readFile(path.join(root,'fonts/DejaVuSans.ttf')),readFile(path.join(root,'fonts/DejaVuSans-Bold.ttf')),readFile(path.join(root,'images/agile-group-logo-dark.webp')).then(b=>sharp(b).png().toBuffer()),getContent()]);
+ const [regular,bold,logo,site]=await Promise.all([readFile(path.join(root,'fonts/DejaVuSans.ttf')),readFile(path.join(root,'fonts/DejaVuSans-Bold.ttf')),readFile(path.join(root,'images/wra-bronze.webp')).then(b=>sharp(b).png().toBuffer()),getContent()]);
  const body=await doc.embedFont(regular,{subset:true}),strong=await doc.embedFont(bold,{subset:true}),serif=await doc.embedFont(StandardFonts.TimesRomanBold),image=await doc.embedPng(logo);
  const supported=new Set(body.getCharacterSet());
  const clean=(v:string)=>Array.from(v.normalize('NFC').replace(/\*\*|__/g,'')).filter(c=>c==='\n'||supported.has(c.codePointAt(0)!)).join('');

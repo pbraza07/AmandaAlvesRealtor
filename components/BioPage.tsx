@@ -19,7 +19,7 @@ export function BioPage({content:c}:{content:SiteContentData}) {
     </div>
    </section>
   </main>
-  <footer className="footer"><div className="container"><div className="footer-brand-lockup"><h3>Amanda Alves, Realtor®</h3><img className="footer-brokerage-logo" src="/images/agile-group-logo-white.webp" alt="Agile Group"/></div><p>{c.brokerageName}<br/>{c.brokerageContact}<br/>Florida license: {c.licenseNumber}</p><p>Equal Housing Opportunity · <a href="/">Home</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · <a href="/accessibility">Accessibility</a></p><div className="legal-note">{c.disclosureText}<br/>© {new Date().getFullYear()} Amanda Alves. All rights reserved.</div></div></footer>
+  <footer className="footer"><div className="container"><div className="footer-brand-lockup"><h3>Amanda Alves, Realtor®</h3><img className="footer-brokerage-logo" src="/images/wra-gold.webp" alt="WRA Business & Real Estate"/></div><p>{c.brokerageName}<br/>{c.brokerageContact}<br/>Florida license: {c.licenseNumber}</p><p>Equal Housing Opportunity · <a href="/">Home</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · <a href="/accessibility">Accessibility</a></p><div className="legal-note">{c.disclosureText}<br/>© {new Date().getFullYear()} Amanda Alves. All rights reserved.</div></div></footer>
   <LeadForm open={open} onClose={()=>setOpen(false)}/>
  </></Localized>;
 }

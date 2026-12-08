@@ -24,7 +24,7 @@ export const defaultContent: SiteContentData = {
   specialtyHeading: "More Space. More Possibility. A Home That Fits Your Life.",
   specialtyMessage: "I have a special passion for helping clients discover neighborhood homes, coastal properties, new construction, and communities that offer more room to live. Whether your dream includes land, privacy, a garden, space for animals, or simply the right home in the right neighborhood, I can help turn that vision into a practical plan.",
   aboutBio: "For me, real estate is about much more than a transaction—it is about helping people find the setting where their lives can flourish. As a wife and mother of three sons, I understand that home is where families build traditions, create memories, and feel grounded.\n\nI have been licensed in real estate since 2021, and I bring a thoughtful, personal approach to every client relationship. I have a particular passion for lifestyle properties and communities with everyday conveniences, but I am equally committed to helping you find or sell any home that supports your goals.\n\nWhether you are buying your first home, searching for more land and privacy, relocating, or preparing to sell, I will provide clear communication, attentive guidance, and genuine care throughout the process. My goal is to make your next move feel informed, supported, and uniquely yours.",
-  phone: "[CELLPHONE NUMBER]", email: "amandaborgesalves@gmail.com", instagramUrl: "[INSTAGRAM PROFILE URL]", brokerageName: "[BROKERAGE NAME]", brokerageContact: "[BROKERAGE CONTACT INFORMATION]", licenseNumber: "[LICENSE NUMBER]", serviceAreas: "[SERVICE AREAS]",
+  phone: "[CELLPHONE NUMBER]", email: "amandaborgesalves@gmail.com", instagramUrl: "[INSTAGRAM PROFILE URL]", brokerageName: "WRA Business & Real Estate", brokerageContact: "[BROKERAGE CONTACT INFORMATION]", licenseNumber: "[LICENSE NUMBER]", serviceAreas: "[SERVICE AREAS]",
   profileImageUrl: "/images/amanda-alves.webp", familyImageUrl: "/images/amanda-family.webp", socialImageUrl: "/images/farmhouse-acreage-hero.webp", seoTitle: "Amanda Alves | Florida Realtor®", seoDescription: "Personal real estate guidance for buying, selling, lifestyle homes, new construction, and lifestyle moves in Florida.",
   buyerEmailTemplate: "Thank you for reaching out and sharing a little about the home you hope to find. I’ve received your message and will personally review the details you provided. I’ll be in touch within 24 hours to learn more about your goals, answer your questions, and discuss the best next steps.",
   sellerEmailTemplate: "Thank you for reaching out {{property_reference}}. I’ve received your message and will personally review the details you provided. I’ll be in touch within 24 hours to learn more about your goals, answer your questions, and discuss the best next steps.",
@@ -48,6 +48,12 @@ function environmentContent(): Partial<SiteContentData> {
 
 function lifestyleCopy(content:SiteContentData):SiteContentData {
  const result={...content};
+ // Older installations can supply the former brokerage through either settings or the environment.
+ for (const key of Object.keys(result) as (keyof SiteContentData)[]) {
+  if (typeof result[key] === 'string' && !/(Url|email|phone)$/i.test(key)) {
+   result[key] = result[key].replace(/\bAgile(?: Group)?(?: Realty)?(?:\s*[-–—]\s*Justin Noe Group)?\b/gi, 'WRA Business & Real Estate');
+  }
+ }
  for(const key of ['bioBody','bioSeoDescription','aboutBio','buyerMessage','specialtyHeading','specialtyMessage','lifestyleMessage','seoDescription'] as const){
   result[key]=result[key].replace(/acreage and lifestyle properties/gi,'lifestyle properties').replace(/acreage homes, larger homesites, farmhouse-style properties/gi,'neighborhood homes, coastal properties, new construction').replace(/acreage properties, larger homesites, and farmhouse-style living/gi,'lifestyle properties and communities with everyday conveniences').replace(/acreage and farmhouse-style properties/gi,'homes that fit your lifestyle').replace(/Florida acreage/gi,'Florida living').replace(/acreage/gi,'lifestyle properties');
  }
