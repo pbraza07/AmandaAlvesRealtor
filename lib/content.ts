@@ -48,6 +48,7 @@ function environmentContent(): Partial<SiteContentData> {
 
 function lifestyleCopy(content:SiteContentData):SiteContentData {
  const result={...content};
+ if (result.email?.trim().toLowerCase() === "aalves@agilegrouprealty.com") result.email = defaultContent.email;
  if (!result.brokerageName?.trim()) result.brokerageName = defaultContent.brokerageName;
  // Older installations can supply the former brokerage through either settings or the environment.
  for (const key of Object.keys(result) as (keyof SiteContentData)[]) {
