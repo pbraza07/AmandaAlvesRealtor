@@ -51,7 +51,7 @@ export const copy = {
     "Build with eyes open. Milestones, timeline and costs tracked as the home goes up, with photos and updates if you are investing from a distance.",
     "Your exit or move-in. Sell, hold and rent, or move in yourself — decided with the numbers in front of us, not at the end under pressure."
   ],
-  "spain": "Explore new developments and second-home opportunities on Spain’s Costa Blanca. I help you define what you’re looking for and connect you with local real estate professionals.",
+  "spain": "Through my collaboration with PROVIA Costa Blanca, I connect buyers with new developments and local real estate professionals on Spain’s Costa Blanca. I plan to visit in March 2027 to meet partners and tour properties. If Spain is on your horizon, let’s talk about what you’re looking for.",
   "globalTitle": "Global Real Estate Opportunities",
   "homeFocus": "Buying & selling in Tampa Bay  •  Investor & new construction focus  •  Global real estate opportunities"
 };
