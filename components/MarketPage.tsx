@@ -54,6 +54,7 @@ function OcalaFigures({ portuguese }: { portuguese: boolean }) {
     <p>{portuguese ? "Prazo estimado de revenda" : "Estimated resale timeline"} <strong>{ocala.months} {portuguese ? "meses" : "months"}</strong></p>
     <p>{portuguese ? "Casa estilo farmhouse" : "Farmhouse-style home"} · {ocala.bedrooms} {portuguese ? "quartos" : "bedrooms"} · {ocala.bathrooms} {portuguese ? "banheiros" : "bathrooms"} · {number.format(ocala.squareFeet)} sq ft · {number.format(ocala.acres)} acres · Rolling Hills, Ocala</p>
     <p>{portuguese ? "Construtora parceira" : "Builder partner"} <strong>{ocala.builder}</strong></p>
+    <a className="button outline" href="https://www.instagram.com/reel/Df8IGrABTKb/" target="_blank" rel="noopener noreferrer">{portuguese ? "Veja o projeto no Instagram" : "See the project on Instagram"}</a>
   </div></Localized>;
 }
 
