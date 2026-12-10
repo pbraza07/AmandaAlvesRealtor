@@ -128,3 +128,25 @@ html[lang=es] .site-nav .nav-links,html[lang=pt] .site-nav .nav-links{gap:16px;f
 @media(prefers-reduced-motion:reduce){.site-nav *{transition:none!important}}
 @media(min-width:601px) and (max-width:900px){.site-nav .nav-consultation{display:none}.site-nav.open .nav-mobile-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:20px}.site-nav .nav-mobile-actions .button{font-size:.9rem;border-radius:7px}}
 @media(max-width:379px){.site-nav .brand{font-size:1.2rem}.site-nav .brand-lockup{gap:9px}.site-nav .nav-brokerage-logo{width:54px;padding-left:9px}.site-nav .menu-label{display:none}.site-nav .menu-button{width:44px;padding:0}.site-nav.open .nav-mobile-actions .button{width:100%}}
+
+/* Tampa Bay and investment pages */
+.market-hero h1,.market-hero .lead{max-width:760px}
+.market-pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.market-pathways article a{display:block;margin-top:.85rem;text-decoration:underline;text-underline-offset:3px}
+.market-copy{max-width:900px}
+.market-copy details{padding:14px 0;border-top:1px solid #18352b30}
+.market-copy summary{font-weight:650;cursor:pointer}
+.market-copy details p{margin-top:.75rem}
+.market-copy .button{margin-top:1.15rem}
+.market-steps{padding-left:1.5rem}
+.market-steps li{padding-left:.35rem;margin:.75rem 0}
+.case-study{border:1px solid #18352b30;border-radius:18px;background:#f5f0e4;padding:clamp(20px,4vw,48px)}
+.ocala-figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.ocala-figures div{padding:14px;border-radius:10px;background:#fffdf7}
+.ocala-figures dt{font-size:.88rem}
+.ocala-figures dd{margin:6px 0 0;color:#18352b;font-weight:700;font-size:clamp(1rem,2.5vw,1.5rem)}
+.market-risk{margin-top:1rem;font-size:.94rem}
+.lifestyle-hero .inline-link{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.market-pathways{grid-template-columns:1fr}.ocala-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.current-listing-strip{display:flex;gap:clamp(16px,4vw,40px);align-items:center;flex-wrap:wrap}
+.current-listing-strip img{width:min(100%,360px);aspect-ratio:16/10;object-fit:cover;border-radius:12px}

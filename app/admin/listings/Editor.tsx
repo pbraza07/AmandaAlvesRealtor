@@ -44,6 +44,8 @@ export function Editor({settings,revision}:{settings:ListingSettings;revision:st
  {preview?.id===t.id&&<div className={styles.media+' '+styles.preview}><ListingPlayer video={preview} title={t.title||'Listing preview'}/></div>}
  </div>
  <label className="full">Zillow listing URL<input type="url" maxLength={4096} placeholder="https://www.zillow.com/homedetails/…" value={t.zillowUrl||''} onChange={e=>update(t.id,{zillowUrl:e.target.value})}/><small>Paste this home's Zillow property page to show “See on Zillow” beneath the tour.</small></label>
+ <label className="full"><input type="checkbox" checked={t.activeForSale===true} onChange={e=>update(t.id,{activeForSale:e.target.checked})}/> Confirm active and eligible for the seller page</label>
+ <label className="full">Listing photo URL<input type="url" maxLength={4096} required={t.activeForSale===true} placeholder="https://" value={t.photoUrl||''} onChange={e=>update(t.id,{photoUrl:e.target.value})}/></label>
  <label className="full">Property highlights<textarea maxLength={1000} value={t.description} onChange={e=>update(t.id,{description:e.target.value})}/></label>
  {!t.embed&&videoSource(t.url)?.kind==='link'&&!t.autoplayUrl&&<small className="full">Add an on-page video URL or choose Embed player to enable playback in the carousel.</small>}
  <div className="actions">{i>0&&<button type="button" className="button outline" onClick={()=>{setTours([t,...tours.filter(x=>x.id!==t.id)]);setMessage('')}}>Feature first</button>}<button type="button" className="button outline" onClick={()=>{setTours(tours.filter(x=>x.id!==t.id));if(tours.length===1)toggle(false);setMessage('')}}>Remove listing</button></div>
