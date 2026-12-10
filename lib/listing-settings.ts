@@ -12,7 +12,7 @@ export async function getListingSettings(){
  // Saved admin settings take precedence, including an explicit inactive status.
  const tours = settings.tours.map(tour => {
   if (zillowListingUrl(tour.zillowUrl) !== ashmonteListingPage || tour.activeForSale !== undefined) return tour;
-  return { ...tour, activeForSale: true, photoUrl: tour.photoUrl || ashmonteListingPhoto };
+  return { ...tour, title: tour.title === "Land O' Lakes, FL" ? "3304 Ashmonte Drive, Land O' Lakes, FL" : tour.title, activeForSale: true, photoUrl: tour.photoUrl || ashmonteListingPhoto };
  });
  return {settings:{...settings,tours},revision:row?.updatedAt.toISOString()||''};
 }
