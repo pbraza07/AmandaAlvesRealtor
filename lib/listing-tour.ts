@@ -1,4 +1,4 @@
-export type ListingTour={id:string;title:string;description:string;url:string;autoplayUrl?:string;zillowUrl?:string;embed?:boolean};
+export type ListingTour={id:string;title:string;description:string;url:string;autoplayUrl?:string;zillowUrl?:string;embed?:boolean;activeForSale?:boolean;photoUrl?:string};
 export type ListingSettings={enabled:boolean;tours:ListingTour[]};
 export const emptyListings:ListingSettings={enabled:false,tours:[]};
 
@@ -48,4 +48,14 @@ export function listingPlayer(listing:ListingTour,autoplay=true){
  if(companion)return companion;
  if(source?.kind==='link' && listing.embed)return {kind:'embed',src:source.src};
  return source;
+}
+
+export function listingPhotoUrl(value?: string) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : null;
+  } catch {
+    return null;
+  }
 }

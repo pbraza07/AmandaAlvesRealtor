@@ -1,4 +1,6 @@
-import translations from './translations.json';
+import baseTranslations from './translations.json';
+import redesignTranslations from './redesign.json';
+const translations = { ...baseTranslations, ...redesignTranslations };
 export const locales=['en','es','pt'] as const;
 export type Locale=typeof locales[number];
 export const languageNames={en:'English',es:'Español',pt:'Português'} as const;

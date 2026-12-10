@@ -25,6 +25,7 @@ const schema=z.object({
 }).passthrough();
 
 export async function POST(req:NextRequest){
+  if (process.env.SITE_REVIEW_PREVIEW === "true") return NextResponse.json({error:"This is a design preview. Form submissions are disabled."},{status:503});
   const ip=req.headers.get("x-forwarded-for")?.split(",")[0]||"unknown";
   if(!rateLimit(`lead:${ip}`,5,60*60*1000))return NextResponse.json({error:"Too many requests. Please try again later."},{status:429});
   try{

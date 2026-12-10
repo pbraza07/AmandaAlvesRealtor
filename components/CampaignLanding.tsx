@@ -1,6 +1,9 @@
 "use client";
 import { Localized } from "@/components/SiteLanguage";
 
+import { copy } from "@/lib/redesign-copy";
+import { PublicFooter } from "./PublicFooter";
+import { zillowListingUrl, type ListingTour } from "@/lib/listing-tour";
 import { useState } from "react";
 import { LeadForm } from "@/components/LeadForm";
 import type { SiteContentData } from "@/lib/content";
@@ -14,12 +17,16 @@ const campaigns={
 };
 export type CampaignSlug=keyof typeof campaigns;
 export const campaignSlugs=Object.keys(campaigns) as CampaignSlug[];
-export function CampaignLanding({slug,content}:{slug:CampaignSlug;content:SiteContentData}){
+export function CampaignLanding({slug,content,currentListing}:{slug:CampaignSlug;content:SiteContentData;currentListing?:ListingTour}){
  const campaign=campaigns[slug];const [open,setOpen]=useState(false);
+ const [consultation,setConsultation]=useState(false);
+ const seller=slug==="sell";
+ const book=()=>{setConsultation(true);setOpen(true)};
  return <Localized><><header className="nav"><div className="container nav-inner"><div className="brand-lockup"><a className="brand" href="/">Amanda Alves <small>Realtor®</small></a><img className="nav-brokerage-logo" src="/images/wra-bronze.webp" alt="WRA Business & Real Estate"/></div><a className="button outline" href="/">Main website</a></div></header>
- <main id="main"><section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow" style={{color:"#dac18f"}}>{campaign.eyebrow}</span><h1>{campaign.title}</h1><p className="lead">{campaign.intro}</p><div className="actions"><button className="button" onClick={()=>setOpen(true)}>{campaign.cta}</button></div><p className="micro">Personal guidance · Local insight · No obligation</p></div><div className="portrait">{content.profileImageUrl&&<img src={content.profileImageUrl} alt="Amanda Alves, Florida real estate professional"/>}</div></div></section>
- <section className="section"><div className="container"><div className="section-head center"><span className="eyebrow">How I can help</span><h2>Your next step, made simpler.</h2></div><div className="specialty-grid">{campaign.points.map((point,i)=><article key={point} className="special-card"><span aria-hidden>{String(i+1).padStart(2,"0")}</span><h3>{point}</h3></article>)}</div><div className="actions" style={{justifyContent:"center",marginTop:"2rem"}}><button className="button dark" onClick={()=>setOpen(true)}>{campaign.cta}</button></div></div></section>
+ <main id="main"><section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow" style={{color:"#dac18f"}}>{campaign.eyebrow}</span><h1>{seller?copy.sellTitle:campaign.title}</h1><p className="lead">{seller?copy.sellBody:campaign.intro}</p><div className="actions"><button className="button" onClick={()=>setOpen(true)}>{campaign.cta}</button></div><p className="micro">Personal guidance · Local insight · No obligation</p></div><div className="portrait">{content.profileImageUrl&&<img src={content.profileImageUrl} alt="Amanda Alves, Florida real estate professional"/>}</div></div></section>
+ {seller?<section className="section"><div className="container market-copy"><h2>How I help sellers</h2><ol className="market-steps">{copy.sellerSteps.map(step=><li key={step}>{step}</li>)}</ol><p>Thinking of selling? Start with what your home is worth today.</p><div className="actions"><a className="button dark" href="/home-value">Get a Home Value Review</a><button className="button outline" onClick={book}>Book a Consultation</button></div></div></section>:<section className="section"><div className="container"><div className="section-head center"><span className="eyebrow">How I can help</span><h2>Your next step, made simpler.</h2></div><div className="specialty-grid">{campaign.points.map((point,i)=><article key={point} className="special-card"><span aria-hidden>{String(i+1).padStart(2,"0")}</span><h3>{point}</h3></article>)}</div><div className="actions" style={{justifyContent:"center",marginTop:"2rem"}}><button className="button dark" onClick={()=>setOpen(true)}>{campaign.cta}</button></div></div></section>}
+ {seller&&currentListing&&<section className="section florida-services"><div className="container current-listing-strip"><img src={currentListing.photoUrl} alt={currentListing.title} loading="lazy"/><div><h2>Current Listing</h2><p>{currentListing.title}</p><a className="button outline" href={zillowListingUrl(currentListing.zillowUrl)||currentListing.url}>View the listing</a></div></div></section>}
  <section className="section contact"><div className="container"><div className="contact-card"><div><span className="eyebrow">Meet Amanda</span><h2>A personal approach to your next move.</h2><p>{content.aboutBio}</p><p>{content.serviceAreas}</p></div><div className="contact-actions"><button className="button dark" onClick={()=>setOpen(true)}>{campaign.cta}</button><a className="button outline" href={content.phone.startsWith("[")?"#":`tel:${content.phone.replace(/[^+\d]/g,"")}`}>Call Amanda</a></div></div></div></section></main>
- <footer className="footer"><div className="container"><p>Amanda Alves, Realtor® · {content.brokerageName} · Florida license {content.licenseNumber}</p><p>{content.brokerageContact}</p><p>Equal Housing Opportunity · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></p><p>{content.disclosureText}</p></div></footer>
- <LeadForm open={open} type={campaign.type} onClose={()=>setOpen(false)}/></></Localized>;
+ <PublicFooter content={content}/>
+ <LeadForm open={open} type={campaign.type} consultation={consultation} onClose={()=>{setOpen(false);setConsultation(false)}}/></></Localized>;
 }

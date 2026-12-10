@@ -1,3 +1,6 @@
+import { copy } from "@/lib/redesign-copy";
+import { pageMetadata } from "@/lib/page-metadata";
+export const generateMetadata = () => pageMetadata(copy.homeTitle, copy.homeDescription, "/");
 import { LifestylePage } from "@/components/LifestylePage";
 import { getContent } from "@/lib/content";
 import {getListingSettings} from '@/lib/listing-settings';
