@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { SiteContentData } from "@/lib/content";
 import { copy } from "@/lib/redesign-copy";
+import { InvestmentReturnChart } from "./InvestmentReturnChart";
 import { LeadForm } from "./LeadForm";
 import { Nav } from "./Nav";
 import { PublicFooter } from "./PublicFooter";
@@ -60,7 +61,7 @@ export function MarketPage({ content, page }: { content: SiteContentData; page: 
             <div className="case-study">
               <h2>{isPortuguese ? "Como avaliar o retorno potencial" : copy.returnTitle}</h2>
               <p>{isPortuguese ? "O retorno potencial varia conforme o projeto. Ajudo você a avaliar os custos do terreno e da obra, o financiamento, a demanda local, os prazos e a receita estimada com revenda ou locação." : copy.returnBody}</p>
-              <p>{isPortuguese ? copy.returnExamplePt : copy.returnExample}</p>
+              <InvestmentReturnChart />
               <p className="market-risk">{isPortuguese ? copy.investirRisk : copy.risk}</p>
             </div>
           </div>
