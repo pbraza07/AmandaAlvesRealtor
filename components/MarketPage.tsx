@@ -9,18 +9,6 @@ import { PublicFooter } from "./PublicFooter";
 import { Localized, useSiteLanguage } from "./SiteLanguage";
 import { TampaBayIntro } from "./TampaBayIntro";
 
-const ocala = {
-  land: 70000,
-  construction: 395000,
-  estimatedResale: 615000,
-  months: "8–9",
-  bedrooms: 4,
-  bathrooms: 3,
-  squareFeet: 2550,
-  acres: 1.14,
-  builder: "4U Homes",
-};
-
 const portugueseSteps = [
   "Conversa. Entendemos seus objetivos, seu orçamento e seu prazo para definir o tipo de projeto que faz sentido.",
   "Terreno. Avaliamos acesso, infraestrutura, drenagem e o que as regras locais permitem construir.",
@@ -31,36 +19,10 @@ const portugueseSteps = [
 const faqs = [
   ["Posso iniciar o processo morando no Brasil?", "Sim. A conversa inicial, a seleção de terrenos e o acompanhamento do projeto podem começar à distância. Antes de fechar a compra, reúna-se com os profissionais responsáveis pelas etapas jurídicas, fiscais e financeiras do seu caso."],
   ["Como Amanda acompanha o projeto na Flórida?", "Amanda ajuda a avaliar terrenos, conectar você a profissionais locais e acompanhar os principais marcos do projeto, com fotos e atualizações quando disponíveis."],
-  ["Quanto tempo leva? Quais são os riscos?", "O prazo depende da análise do terreno, das licenças, da construção e do mercado. Custos e valores de venda podem variar. Os 8 a 9 meses são uma estimativa para o exemplo de Ocala."],
+  ["Quanto tempo leva? Quais são os riscos?", "O prazo depende da análise do terreno, das licenças, da construção e do mercado. Custos e valores de venda podem variar."],
 ];
 
 const guide = (id: string, locale: string) => `/lifestyle/florida?place=${id}&researched=1&lang=${locale}#city-guide-${id}`;
-
-function OcalaFigures({ portuguese }: { portuguese: boolean }) {
-  const { locale } = useSiteLanguage();
-  const number = new Intl.NumberFormat(portuguese ? "pt-BR" : locale);
-  const money = (value: number) => `US$ ${number.format(value)}`;
-  const figures = [
-    [portuguese ? "Terreno" : "Land", money(ocala.land)],
-    [portuguese ? "Construção" : "Construction", money(ocala.construction)],
-    [portuguese ? "Total de terreno e construção" : "Land and construction total", money(ocala.land + ocala.construction)],
-    [portuguese ? "Revenda estimada" : "Estimated resale", money(ocala.estimatedResale)],
-  ];
-  return <Localized><div className="case-study">
-    <h2>{portuguese ? "O projeto de Ocala" : "My Ocala build — the real numbers"}</h2>
-    <dl className="ocala-figures">{figures.map(([label, value]) =>
-      <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-    )}</dl>
-    <p>{portuguese ? "Prazo estimado de revenda" : "Estimated resale timeline"} <strong>{ocala.months} {portuguese ? "meses" : "months"}</strong></p>
-    <p>{portuguese ? "Casa estilo farmhouse" : "Farmhouse-style home"} · {ocala.bedrooms} {portuguese ? "quartos" : "bedrooms"} · {ocala.bathrooms} {portuguese ? "banheiros" : "bathrooms"} · {number.format(ocala.squareFeet)} sq ft · {number.format(ocala.acres)} acres · Rolling Hills, Ocala</p>
-    <p>{portuguese ? "Construtora parceira" : "Builder partner"} <strong>{ocala.builder}</strong></p>
-    <figure className="ocala-project-photo">
-      <img src="/images/projects/ocala-project-cover.webp" alt={portuguese ? "Amanda Alves no canteiro de obras em Ocala" : "Amanda Alves at the Ocala construction site"} width="640" height="1136" loading="lazy" />
-      <figcaption>{portuguese ? "Registro da obra em Ocala, publicado por Amanda." : "Construction-site photo from Amanda’s Ocala project update."}</figcaption>
-    </figure>
-    <a className="button outline" href="https://www.instagram.com/reel/Df8IGrABTKb/" target="_blank" rel="noopener noreferrer">{portuguese ? "Veja o projeto no Instagram" : "See the project on Instagram"}</a>
-  </div></Localized>;
-}
 
 export function MarketPage({ content, page }: { content: SiteContentData; page: "tampa-bay" | "invest" | "investir" }) {
   const [open, setOpen] = useState(false);
@@ -95,8 +57,11 @@ export function MarketPage({ content, page }: { content: SiteContentData; page: 
         {isPortuguese && <section className="section"><div className="container market-copy"><h2>Como funciona</h2><ol className="market-steps">{portugueseSteps.map(step => <li key={step}>{step}</li>)}</ol></div></section>}
         <section className="section">
           <div className="container">
-            <OcalaFigures portuguese={isPortuguese} />
-            <p className="market-risk">{isPortuguese ? copy.investirRisk : copy.risk}</p>
+            <div className="case-study">
+              <h2>{isPortuguese ? "Como avaliar o retorno potencial" : copy.returnTitle}</h2>
+              <p>{isPortuguese ? "O retorno potencial varia conforme o projeto. Ajudo você a avaliar os custos do terreno e da obra, o financiamento, a demanda local, os prazos e a receita estimada com revenda ou locação." : copy.returnBody}</p>
+              <p className="market-risk">{isPortuguese ? copy.investirRisk : copy.risk}</p>
+            </div>
           </div>
         </section>
         {isPortuguese ? <section className="section florida-services"><div className="container market-copy">
