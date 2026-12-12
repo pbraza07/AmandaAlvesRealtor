@@ -54,6 +54,8 @@ export const copy = {
   "spain": "Through my collaboration with PROVIA Costa Blanca, I connect buyers with new developments and local real estate professionals on Spain’s Costa Blanca. I plan to visit in March 2027 to meet partners and tour properties. If Spain is on your horizon, let’s talk about what you’re looking for.",
   "globalTitle": "Global Real Estate Opportunities",
   "homeFocus": "Buying & selling in Tampa Bay  •  Investor & new construction focus  •  Global real estate opportunities",
+  "returnExample": "An illustrative project projection showed a potential gross return of up to approximately 32% on land and construction costs, before financing, holding costs, taxes, and selling expenses.",
+  "returnExamplePt": "Uma projeção ilustrativa indicou um retorno bruto potencial de até aproximadamente 32% sobre os custos do terreno e da construção, antes de financiamento, custos de manutenção, impostos e despesas de venda.",
   "returnTitle": "Evaluating Potential Returns",
   "returnBody": "Potential returns vary by project. I help you assess land and construction costs, financing, local demand, timing, and expected resale or rental income before you make a decision.",
   "travelTitle": "Explore Buying Real Estate Abroad",
